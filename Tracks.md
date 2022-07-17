@@ -12,4 +12,4 @@ const Track& track1 = midiobj.getTrack(0);
 
 _Note that the track numbering starts at 0. Tracks are stored in the same order as the midi file_
 
-The track object itself is just a sequence of (Event)[https://github.com/il8677/cpp-midi/wiki/Events] objects.
+The track object itself is just a sequence of [Event](https://github.com/il8677/cpp-midi/wiki/Events) objects.
