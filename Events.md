@@ -1,17 +1,18 @@
-Much like Tracks, Events can be retrieved from Tracks as a vector, or with an index:
+Much like Tracks, Events can be retrieved from Tracks as a vector, or with an index, but also directly from a midi object with both the track and event indicies:
 
 ```cpp
-const std::vector<Event>& events = midiobj.getEvents();
-const Event& event = midiobj.getEvent(0);
+const std::vector<midi::Event>& events = track.getEvents();
+const midi::Event& event = track.getEvent(0);
+const midi::Event& event2 = midiobj.getEvent(0, 0);
 ```
 
 The event object is the bread and butter of everything midi. It contains all event data as well as the timing of events. General data can be retrieved with the following:
 
 ```cpp
-event_delta_t tickDelta = event.getTickDelta(); // Retrieves the tick delta between this event, and the last event in the same track
-event_delta_t tick = event.getTick(); // Retrieves the tick delta between this event, and the beginning of file
-TrackEventType eventType = event.getType(); // Retrieves the enum of what midi event type this is
-channel_t channel = event.getChannel(); // Retrieves which channel this event should operate on
+midi::event_delta_t tickDelta = event.getTickDelta(); // Retrieves the tick delta between this event, and the last event in the same track
+midi::event_delta_t tick = event.getTick(); // Retrieves the tick delta between this event, and the beginning of file
+midi::TrackEventType eventType = event.getType(); // Retrieves the enum of what midi event type this is
+midi::channel_t channel = event.getChannel(); // Retrieves which channel this event should operate on
 ```
 
 Event types are stored with the TrackEventType enum.
